@@ -1,0 +1,18 @@
+{
+  "dataset_name": "ai4i",
+  "display_name": "AI4I 2020 Predictive Maintenance Dataset",
+  "source": "UCI Machine Learning Repository (Dataset ID 601)",
+  "official_url": "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset",
+  "license": "CC BY 4.0",
+  "version_or_acquired_at": "2026-12-15T16:33:10.923502+00:00",
+  "file_path": "C:\\Users\\Shubham Kumar\\Desktop\\React-14 Hour\\NeuroTwin-AI\\data\\raw\\ai4i\\ai4i2020.csv",
+  "file_checksum_sha256": null,
+  "file_format": "csv",
+  "file_size_bytes": null,
+  "num_records": null,
+  "num_columns": null,
+  "columns": [],
+  "status": "download_failed",
+  "notes": "Failed downloading ai4i from https://archive.ics.uci.edu/ml/machine-learning-databases/00601/ai4i2020.csv: HTTPSConnectionPool(host='archive.ics.uci.edu', port=443): Max retries exceeded with url: /ml/machine-learning-databases/00601/ai4i2020.csv (Caused by NameResolutionError(\"HTTPSConnection(host='archive.ics.uci.edu', port=443): Failed to resolve 'archive.ics.uci.edu' ([Errno 11001] getaddrinfo failed)\")) | Manual fallback: Download ai4i2020.csv from https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset and place it in data/raw/ai4i/ai4i2020.csv",
+  "extra_files": []
+}
