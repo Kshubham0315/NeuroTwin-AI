@@ -46,6 +46,8 @@ class DatasetSpec(BaseModel):
     official_url: str
     download_url: str | None = None
     fallback_urls: list[str] = Field(default_factory=list)
+    mirror_base_url: str | None = None
+    mirror_files: list[str] = Field(default_factory=list)
     license: str
     file_format: str
     archive_type: str | None = None

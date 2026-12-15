@@ -54,7 +54,7 @@ class DatasetAcquirer:
             return self.registry.register_dataset(spec.name, file_path=primary_path, status="acquired")
 
         candidate_urls = [u for u in [spec.download_url, *spec.fallback_urls] if u]
-        if not candidate_urls:
+        if not candidate_urls and not (spec.mirror_base_url and spec.mirror_files):
             raise DatasetAcquisitionError(
                 f"No download URL configured for '{spec.name}'. {spec.manual_instructions}"
             )
@@ -77,6 +77,20 @@ class DatasetAcquirer:
                 )
             except Exception as exc:  # noqa: BLE001
                 msg = f"Failed downloading {spec.name} from {url}: {exc}"
+                logger.warning(msg)
+                errors.append(msg)
+
+        if spec.mirror_base_url and spec.mirror_files:
+            try:
+                self._download_mirror_files(spec.mirror_base_url, spec.mirror_files, raw_dir)
+                return self.registry.register_dataset(
+                    spec.name,
+                    file_path=primary_path,
+                    status="acquired",
+                    notes=f"Downloaded {len(spec.mirror_files)} files from documented mirror {spec.mirror_base_url}",
+                )
+            except Exception as exc:  # noqa: BLE001
+                msg = f"Failed downloading {spec.name} from mirror {spec.mirror_base_url}: {exc}"
                 logger.warning(msg)
                 errors.append(msg)
 
@@ -166,6 +180,35 @@ class DatasetAcquirer:
             raise DatasetAcquisitionError(f"Downloaded file from {url} is empty (0 bytes).")
         tmp_path.replace(dest_path)
         return dest_path
+
+    def _download_mirror_files(
+        self,
+        base_url: str,
+        files: list[str],
+        raw_dir: Path,
+    ) -> None:
+        """Download individual files from a documented mirror base URL."""
+        base = base_url.rstrip("/") + "/"
+        for fname in files:
+            dest = raw_dir / fname
+            if dest.exists() and dest.stat().st_size > 0:
+                logger.info("Preserving existing mirror file %s", dest)
+                continue
+            url = base + fname
+            logger.info("Downloading mirror file %s ...", url)
+            resp = requests.get(
+                url,
+                stream=True,
+                timeout=self.timeout_seconds,
+                headers={"User-Agent": "NeuroTwin-AI/0.1"},
+            )
+            resp.raise_for_status()
+            tmp = raw_dir / f"{fname}.part"
+            self._stream_to_file(resp, tmp)
+            if tmp.stat().st_size == 0:
+                tmp.unlink(missing_ok=True)
+                raise DatasetAcquisitionError(f"Mirror file {url} was empty (0 bytes).")
+            tmp.replace(dest)
 
     @staticmethod
     def _stream_to_file(response: requests.Response, destination: Path) -> None:
