@@ -38,9 +38,9 @@ datasets:
     description: "Run-to-failure turbofan engine simulation trajectories under varying operating conditions and fault modes (FD001-FD004)."
     source_name: "NASA Ames Prognostics Center of Excellence (PCoE)"
     official_url: "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/p/prognostics-center-of-excellence-data-set-repository/"
-    download_url: "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
+    download_url: "https://data.nasa.gov/docs/legacy/CMAPSSData.zip"
     fallback_urls:
-      - "https://zenodo.org/records/1495441/files/CMAPSSData.zip?download=1"
+      - "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
     license: "NASA Open Data / Public Domain (U.S. Government Work)"
     file_format: "txt"
     archive_type: "zip"
