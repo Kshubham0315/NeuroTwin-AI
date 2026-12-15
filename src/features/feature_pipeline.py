@@ -148,6 +148,14 @@ class FeatureEngineeringPipeline:
         if sort_cols:
             work = work.sort_values(sort_cols, kind="mergesort").reset_index(drop=True)
 
+        # Only group by entity_col if entities actually contain multiple observations (e.g. C-MAPSS units),
+        # not when entity_col is a per-row unique ID (e.g. AI4I UDI).
+        effective_entity_col = (
+            entity_col
+            if (entity_col and entity_col in work.columns and work[entity_col].nunique(dropna=True) < len(work))
+            else None
+        )
+
         # Skip constant sensors to avoid meaningless flat features
         active_sensors = [c for c in sensor_cols if c in work.columns and work[c].nunique(dropna=True) > 1]
         if not active_sensors:
@@ -161,7 +169,7 @@ class FeatureEngineeringPipeline:
             sensor_cols=selected_sensors,
             windows=cfg.rolling_windows,
             ema_alphas=cfg.ema_alphas,
-            entity_col=entity_col,
+            entity_col=effective_entity_col,
             min_periods=cfg.min_periods,
             include_trend=True,
         )
@@ -169,13 +177,13 @@ class FeatureEngineeringPipeline:
             work,
             sensor_cols=selected_sensors,
             lag_steps=cfg.lag_steps,
-            entity_col=entity_col,
+            entity_col=effective_entity_col,
             time_col=time_col,
         )
         work, sensor_cat = generate_sensor_features(
             work,
             sensor_cols=selected_sensors,
-            entity_col=entity_col,
+            entity_col=effective_entity_col,
             vibration_window=cfg.rolling_windows[0] if cfg.rolling_windows else 10,
             include_vibration_indicators=True,
         )

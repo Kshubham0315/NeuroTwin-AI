@@ -10,7 +10,6 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from agents.data_intelligence.agent import DataIntelligenceAgent, LLMProviderConfigurationError
 from src.analysis.eda import EDAEngine
 from src.data.acquisition import DatasetAcquirer
 from src.data.dataset_registry import DatasetRegistry
@@ -204,6 +203,8 @@ def run_agent(
     json_output: bool = typer.Option(False, "--json", help="Print full structured JSON response."),
 ) -> None:
     """Execute a natural-language data intelligence request via the LangGraph agent."""
+    from agents.data_intelligence.agent import DataIntelligenceAgent, LLMProviderConfigurationError
+
     agent = DataIntelligenceAgent(provider=provider, model=model)
     try:
         response = agent.run(query=query)

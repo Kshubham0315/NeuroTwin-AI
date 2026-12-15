@@ -4,23 +4,52 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view
 
 
-def _rolling_slope(arr: np.ndarray) -> float:
-    """Compute OLS linear slope over a 1D window array (strictly causal within window)."""
+def _rolling_slope_scalar(arr: np.ndarray) -> float:
+    """Compute OLS linear slope over a short 1D window array (strictly causal)."""
     n = len(arr)
-    if n < 2 or np.all(np.isnan(arr)):
+    if n < 2:
         return 0.0
     valid = ~np.isnan(arr)
     if valid.sum() < 2:
         return 0.0
     x = np.arange(n, dtype=float)[valid]
     y = arr[valid]
-    x_mean = x.mean()
-    denom = np.sum((x - x_mean) ** 2)
+    xc = x - x.mean()
+    denom = float(np.sum(xc * xc))
     if denom == 0.0:
         return 0.0
-    return float(np.sum((x - x_mean) * (y - y.mean())) / denom)
+    return float(np.sum(xc * (y - y.mean())) / denom)
+
+
+def _causal_rolling_slope_series(s: pd.Series, window: int, min_periods: int) -> pd.Series:
+    """Vectorized strictly causal OLS rolling slope for a single entity series."""
+    y = s.to_numpy(dtype=float, copy=False)
+    n = len(y)
+    out = np.zeros(n, dtype=float)
+    if n < 2 or window < 2:
+        return pd.Series(out, index=s.index)
+
+    # Boundary prefix (strictly causal prefix slices)
+    prefix_end = min(window - 1, n)
+    for i in range(prefix_end):
+        if i + 1 >= max(min_periods, 2):
+            out[i] = _rolling_slope_scalar(y[: i + 1])
+
+    if n >= window:
+        win_view = sliding_window_view(y, window)
+        if np.isnan(y).any():
+            for idx in range(win_view.shape[0]):
+                out[window - 1 + idx] = _rolling_slope_scalar(win_view[idx])
+        else:
+            x = np.arange(window, dtype=float)
+            xc = x - x.mean()
+            denom = float(np.sum(xc * xc))
+            out[window - 1 :] = (win_view @ xc) / denom
+
+    return pd.Series(out, index=s.index)
 
 
 def generate_rolling_features(
@@ -117,10 +146,10 @@ def generate_rolling_features(
             if include_trend:
                 if has_group and entity_col:
                     rtrend = series.groupby(work[entity_col], sort=False).transform(
-                        lambda s: s.rolling(w, min_periods=min_periods).apply(_rolling_slope, raw=True)
+                        lambda s: _causal_rolling_slope_series(s, w, min_periods)
                     )
                 else:
-                    rtrend = series.rolling(w, min_periods=min_periods).apply(_rolling_slope, raw=True)
+                    rtrend = _causal_rolling_slope_series(series, w, min_periods)
                 new_cols[f"{col}__roll_trend_{w}"] = rtrend.fillna(0.0)
                 catalog.append({
                     "feature": f"{col}__roll_trend_{w}",

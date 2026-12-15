@@ -4,6 +4,50 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from numpy.lib.stride_tricks import sliding_window_view
+from scipy.stats import kurtosis as scipy_kurtosis
+
+
+def _window_kurtosis_scalar(arr: np.ndarray) -> float:
+    """Compute strictly window-local unbiased excess kurtosis (zero future leakage)."""
+    valid = arr[~np.isnan(arr)]
+    if len(valid) < 4 or np.std(valid) < 1e-12:
+        return 0.0
+    val = float(scipy_kurtosis(valid, fisher=True, bias=False))
+    return 0.0 if np.isnan(val) else val
+
+
+def _causal_rolling_kurtosis_series(s: pd.Series, window: int) -> pd.Series:
+    """Vectorized strictly window-local unbiased Fisher excess kurtosis."""
+    y = s.to_numpy(dtype=float, copy=False)
+    n = len(y)
+    out = np.zeros(n, dtype=float)
+    if n < 4 or window < 4:
+        return pd.Series(out, index=s.index)
+
+    prefix_end = min(window - 1, n)
+    for i in range(3, prefix_end):
+        out[i] = _window_kurtosis_scalar(y[: i + 1])
+
+    if n >= window:
+        win_view = sliding_window_view(y, window)
+        if np.isnan(y).any():
+            for idx in range(win_view.shape[0]):
+                out[window - 1 + idx] = _window_kurtosis_scalar(win_view[idx])
+        else:
+            diff = win_view - win_view.mean(axis=1, keepdims=True)
+            m2 = np.mean(diff ** 2, axis=1)
+            m4 = np.mean(diff ** 4, axis=1)
+            valid_var = m2 > 1e-24
+            g2 = np.zeros(len(m2), dtype=float)
+            g2[valid_var] = (m4[valid_var] / (m2[valid_var] ** 2)) - 3.0
+            # Fisher's unbiased correction matching scipy.stats.kurtosis(..., fisher=True, bias=False)
+            w = float(window)
+            unbiased = np.zeros(len(m2), dtype=float)
+            unbiased[valid_var] = ((w + 1.0) * g2[valid_var] + 6.0) * (w - 1.0) / ((w - 2.0) * (w - 3.0))
+            out[window - 1 :] = unbiased
+
+    return pd.Series(out, index=s.index)
 
 
 def generate_sensor_features(
@@ -63,7 +107,7 @@ def generate_sensor_features(
                 return r.max() - r.min()
 
             def _kurt(s: pd.Series) -> pd.Series:
-                return s.rolling(vibration_window, min_periods=4).kurt().fillna(0.0)
+                return _causal_rolling_kurtosis_series(s, vibration_window)
 
             if has_group and entity_col:
                 grp = series.groupby(work[entity_col], sort=False)
