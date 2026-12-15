@@ -274,7 +274,12 @@ class DataQualityEngine:
             ecol = rules.entity_id_column
             if pd.api.types.is_numeric_dtype(df[ecol]):
                 for tcol in rules.target_columns:
-                    if tcol in df.columns and pd.api.types.is_numeric_dtype(df[tcol]):
+                    if (
+                        tcol in df.columns
+                        and pd.api.types.is_numeric_dtype(df[tcol])
+                        and df[ecol].nunique(dropna=True) > 1
+                        and df[tcol].nunique(dropna=True) > 1
+                    ):
                         corr = abs(float(df[ecol].corr(df[tcol])))
                         if not np.isnan(corr) and corr > 0.7:
                             flags.append(

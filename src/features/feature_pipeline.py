@@ -153,12 +153,8 @@ class FeatureEngineeringPipeline:
         if not active_sensors:
             active_sensors = [c for c in sensor_cols if c in work.columns]
 
-        # Cap sensor fan-out to top 10 highest-variance sensors if very wide, or keep all if <=10
-        if len(active_sensors) > 10:
-            variances = work[active_sensors].var(numeric_only=True).sort_values(ascending=False)
-            selected_sensors = list(variances.index[:10])
-        else:
-            selected_sensors = active_sensors
+        # Use deterministic column order (no global variance ranking) to prevent any cross-row/future leakage
+        selected_sensors = active_sensors[:10] if len(active_sensors) > 10 else active_sensors
 
         work, roll_cat = generate_rolling_features(
             work,

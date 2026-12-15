@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-15T16:57:47.168144+00:00",
+  "updated_at": "2026-12-15T16:59:20.370749+00:00",
   "datasets": {
     "ai4i": {
       "dataset_name": "ai4i",
@@ -95,6 +95,24 @@
         "data\\raw\\cmapss\\train_FD003.txt",
         "data\\raw\\cmapss\\train_FD004.txt"
       ]
+    },
+    "ims_bearing": {
+      "dataset_name": "ims_bearing",
+      "display_name": "NASA IMS Bearing Run-to-Failure Vibration Dataset",
+      "source": "Center for Intelligent Maintenance Systems (IMS), University of Cincinnati / NASA PCoE",
+      "official_url": "https://data.nasa.gov/dataset/ims-bearings",
+      "license": "NASA Open Data / Public Domain",
+      "version_or_acquired_at": "2026-12-15T16:59:20.353749+00:00",
+      "file_path": "C:\\Users\\Shubham Kumar\\Desktop\\React-14 Hour\\NeuroTwin-AI\\data\\raw\\ims_bearing\\1st_test",
+      "file_checksum_sha256": null,
+      "file_format": "txt",
+      "file_size_bytes": null,
+      "num_records": null,
+      "num_columns": null,
+      "columns": [],
+      "status": "manual_required",
+      "notes": "Download IMS.zip (approx. 1+ GB) from NASA Open Data Portal and extract into data/raw/ims_bearing/ for experimental vibration analysis.",
+      "extra_files": []
     }
   }
 }
