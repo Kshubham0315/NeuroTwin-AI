@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "updated_at": "2026-12-15T16:36:07.908674+00:00",
+  "updated_at": "2026-12-15T16:43:24.550096+00:00",
   "datasets": {
     "ai4i": {
       "dataset_name": "ai4i",
@@ -41,7 +41,7 @@
       "source": "NASA Ames Prognostics Center of Excellence (PCoE)",
       "official_url": "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/p/prognostics-center-of-excellence-data-set-repository/",
       "license": "NASA Open Data / Public Domain (U.S. Government Work)",
-      "version_or_acquired_at": "2026-12-15T16:36:07.900833+00:00",
+      "version_or_acquired_at": "2026-12-15T16:43:24.484172+00:00",
       "file_path": "C:\\Users\\Shubham Kumar\\Desktop\\React-14 Hour\\NeuroTwin-AI\\data\\raw\\cmapss\\train_FD001.txt",
       "file_checksum_sha256": null,
       "file_format": "txt",
@@ -50,7 +50,7 @@
       "num_columns": null,
       "columns": [],
       "status": "download_failed",
-      "notes": "Failed downloading cmapss from https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip: 403 Client Error: Forbidden for url: https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip | Failed downloading cmapss from https://zenodo.org/records/1495441/files/CMAPSSData.zip?download=1: 404 Client Error: NOT FOUND for url: https://zenodo.org/records/1495441/files/CMAPSSData.zip?download=1 | Manual fallback: Download the C-MAPSS archive from NASA PCoE or Zenodo record 1495441, extract train_FD001..FD004.txt, test_FD001..FD004.txt, and RUL_FD001..FD004.txt into data/raw/cmapss/",
+      "notes": "Failed downloading cmapss from https://data.nasa.gov/docs/legacy/CMAPSSData.zip: HTTPSConnectionPool(host='data.nasa.gov', port=443): Max retries exceeded with url: /docs/legacy/CMAPSSData.zip (Caused by ConnectTimeoutError(<HTTPSConnection(host='data.nasa.gov', port=443) at 0x2a3cebaff10>, 'Connection to data.nasa.gov timed out. (connect timeout=120)')) | Failed downloading cmapss from https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip: 403 Client Error: Forbidden for url: https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip | Manual fallback: Download the C-MAPSS archive from NASA PCoE or Zenodo record 1495441, extract train_FD001..FD004.txt, test_FD001..FD004.txt, and RUL_FD001..FD004.txt into data/raw/cmapss/",
       "extra_files": []
     }
   }
