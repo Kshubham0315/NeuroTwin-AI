@@ -1,0 +1,67 @@
+random_seed: 42
+default_subset: "FD001"
+
+datasets:
+  ai4i:
+    missing_strategy: "median"
+    drop_duplicates: true
+    outlier_method: "iqr"
+    outlier_threshold: 3.0
+    outlier_treatment: "flag"
+    scaling_method: "standard"
+    encoding_method: "onehot"
+    split_strategy: "stratified"
+    test_size: 0.2
+    val_size: 0.1
+    rolling_windows: [5, 10]
+    lag_steps: [1, 2]
+    ema_alphas: [0.3]
+    min_periods: 1
+    drop_constant_columns: false
+    allowed_categories:
+      Type: ["L", "M", "H"]
+    sensor_ranges:
+      "Air temperature [K]": [250.0, 350.0]
+      "Process temperature [K]": [260.0, 400.0]
+      "Rotational speed [rpm]": [0.0, 5000.0]
+      "Torque [Nm]": [0.0, 150.0]
+      "Tool wear [min]": [0.0, 400.0]
+
+  cmapss:
+    missing_strategy: "ffill_median"
+    drop_duplicates: true
+    outlier_method: "zscore"
+    outlier_threshold: 4.0
+    outlier_treatment: "flag"
+    scaling_method: "minmax"
+    encoding_method: "none"
+    split_strategy: "group_time"
+    test_size: 0.2
+    val_size: 0.1
+    rolling_windows: [5, 10, 20]
+    lag_steps: [1, 2, 3]
+    ema_alphas: [0.2, 0.5]
+    min_periods: 1
+    drop_constant_columns: false
+    allowed_categories: {}
+    sensor_ranges:
+      time_cycles: [1.0, 1000.0]
+
+  ims_bearing:
+    missing_strategy: "median"
+    drop_duplicates: true
+    outlier_method: "zscore"
+    outlier_threshold: 5.0
+    outlier_treatment: "flag"
+    scaling_method: "robust"
+    encoding_method: "none"
+    split_strategy: "chronological"
+    test_size: 0.2
+    val_size: 0.1
+    rolling_windows: [5, 10, 20]
+    lag_steps: [1, 2]
+    ema_alphas: [0.2]
+    min_periods: 1
+    drop_constant_columns: false
+    allowed_categories: {}
+    sensor_ranges: {}

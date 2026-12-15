@@ -1,0 +1,109 @@
+datasets:
+  ai4i:
+    display_name: "AI4I 2020 Predictive Maintenance Dataset"
+    description: "Synthetic industrial milling machine dataset reflecting real predictive maintenance telemetry and failure modes."
+    source_name: "UCI Machine Learning Repository (Dataset ID 601)"
+    official_url: "https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset"
+    download_url: "https://archive.ics.uci.edu/ml/machine-learning-databases/00601/ai4i2020.csv"
+    fallback_urls: []
+    license: "CC BY 4.0"
+    file_format: "csv"
+    archive_type: null
+    raw_subdir: "ai4i"
+    primary_file: "ai4i2020.csv"
+    expected_sha256: null
+    manual_instructions: "Download ai4i2020.csv from https://archive.ics.uci.edu/dataset/601/ai4i+2020+predictive+maintenance+dataset and place it in data/raw/ai4i/ai4i2020.csv"
+    dataset_type: "tabular_classification"
+    entity_id_column: "UDI"
+    time_column: null
+    target_columns:
+      - "Machine failure"
+      - "TWF"
+      - "HDF"
+      - "PWF"
+      - "OSF"
+      - "RNF"
+    sensor_columns:
+      - "Air temperature [K]"
+      - "Process temperature [K]"
+      - "Rotational speed [rpm]"
+      - "Torque [Nm]"
+      - "Tool wear [min]"
+    categorical_columns:
+      - "Type"
+    operational_columns: []
+
+  cmapss:
+    display_name: "NASA C-MAPSS Turbofan Engine Degradation Simulation Dataset"
+    description: "Run-to-failure turbofan engine simulation trajectories under varying operating conditions and fault modes (FD001-FD004)."
+    source_name: "NASA Ames Prognostics Center of Excellence (PCoE)"
+    official_url: "https://www.nasa.gov/intelligent-systems-division/discovery-and-systems-health/p/prognostics-center-of-excellence-data-set-repository/"
+    download_url: "https://phm-datasets.s3.amazonaws.com/NASA/6.+Turbofan+Engine+Degradation+Simulation+Data+Set.zip"
+    fallback_urls:
+      - "https://zenodo.org/records/1495441/files/CMAPSSData.zip?download=1"
+    license: "NASA Open Data / Public Domain (U.S. Government Work)"
+    file_format: "txt"
+    archive_type: "zip"
+    raw_subdir: "cmapss"
+    primary_file: "train_FD001.txt"
+    expected_sha256: null
+    manual_instructions: "Download the C-MAPSS archive from NASA PCoE or Zenodo record 1495441, extract train_FD001..FD004.txt, test_FD001..FD004.txt, and RUL_FD001..FD004.txt into data/raw/cmapss/"
+    dataset_type: "multivariate_timeseries_rul"
+    entity_id_column: "unit_id"
+    time_column: "time_cycles"
+    target_columns:
+      - "RUL"
+    operational_columns:
+      - "op_setting_1"
+      - "op_setting_2"
+      - "op_setting_3"
+    sensor_columns:
+      - "sensor_1"
+      - "sensor_2"
+      - "sensor_3"
+      - "sensor_4"
+      - "sensor_5"
+      - "sensor_6"
+      - "sensor_7"
+      - "sensor_8"
+      - "sensor_9"
+      - "sensor_10"
+      - "sensor_11"
+      - "sensor_12"
+      - "sensor_13"
+      - "sensor_14"
+      - "sensor_15"
+      - "sensor_16"
+      - "sensor_17"
+      - "sensor_18"
+      - "sensor_19"
+      - "sensor_20"
+      - "sensor_21"
+    categorical_columns: []
+
+  ims_bearing:
+    display_name: "NASA IMS Bearing Run-to-Failure Vibration Dataset"
+    description: "High-frequency accelerometer run-to-failure bearing vibration snapshots across three test-to-failure experiments."
+    source_name: "Center for Intelligent Maintenance Systems (IMS), University of Cincinnati / NASA PCoE"
+    official_url: "https://data.nasa.gov/dataset/ims-bearings"
+    download_url: "https://data.nasa.gov/docs/legacy/IMS.zip"
+    fallback_urls:
+      - "https://phm-datasets.s3.amazonaws.com/NASA/4.+Bearings.zip"
+    license: "NASA Open Data / Public Domain"
+    file_format: "txt"
+    archive_type: "zip"
+    raw_subdir: "ims_bearing"
+    primary_file: "1st_test"
+    expected_sha256: null
+    manual_instructions: "Download IMS.zip (approx. 1+ GB) from NASA Open Data Portal and extract into data/raw/ims_bearing/ for experimental vibration analysis."
+    dataset_type: "high_frequency_vibration"
+    entity_id_column: "test_id"
+    time_column: "snapshot_timestamp"
+    target_columns: []
+    sensor_columns:
+      - "ch_1"
+      - "ch_2"
+      - "ch_3"
+      - "ch_4"
+    categorical_columns: []
+    operational_columns: []
