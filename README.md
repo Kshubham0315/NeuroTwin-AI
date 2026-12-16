@@ -6,6 +6,7 @@ An Explainable AI-powered Predictive Maintenance and Digital Twin Platform.
 
 ---
 
+
 ## Architecture & Capabilities (Phase 1)
 
 - **Dataset Acquisition & Registry (`src/data/`):** Reproducible downloads from official/documented sources with SHA-256 verification, manual archive/CSV ingestion, duplicate prevention, and `data/metadata/dataset_manifest.json`. Raw files in `data/raw/` are never overwritten.
